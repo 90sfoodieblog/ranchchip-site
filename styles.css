@@ -354,3 +354,5 @@ footer.yr-foot .yr-payrow{margin:14px 0 0}
 .yr-ribbon{font-size:.58rem!important;letter-spacing:.02em!important;padding:4px 34px!important}
 /*fix6*/
 .yr-ribbon{font-size:.58rem!important;letter-spacing:.02em!important;padding:4px 34px!important}
+/*fix7*/
+.yr-ribbon,.yr-badge-ribbon,[class*=ribbon]{font-size:.5rem!important;letter-spacing:0!important}
