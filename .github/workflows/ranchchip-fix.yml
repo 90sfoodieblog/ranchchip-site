@@ -38,7 +38,7 @@ jobs:
           app=pathlib.Path('app.js')
           if app.exists():
               a=app.read_text(); a=a.replace('it.hook','""'); app.write_text(a)
-              PY
+          PY
           rm -f .github/workflows/ranchchip-fix.yml
           git config user.name "yumrare"
           git config user.email "yumrare@users.noreply.github.com"
