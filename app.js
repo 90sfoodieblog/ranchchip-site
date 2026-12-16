@@ -267,7 +267,7 @@
     var raw = searchInput.value || '';
     var q = raw.trim().toLowerCase();
     var res = !q ? INDEX.slice() : INDEX.filter(function(it){
-      var hay = (it.name + ' ' + it.maker + ' ' + it.brand + ' ' + it.parent + ' ' + it.aisleLabel + ' ' + it.origin + ' ' + it.hook).toLowerCase();
+      var hay = (it.name + ' ' + it.maker + ' ' + it.brand + ' ' + it.parent + ' ' + it.aisleLabel + ' ' + it.origin + ' ' + "").toLowerCase();
       return q.split(/\s+/).every(function(tok){ return hay.indexOf(tok) !== -1; });
     });
     searchResults.innerHTML = '';
