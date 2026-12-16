@@ -325,7 +325,7 @@
   var CART_KEY = 'ranchchip-cart-v1';
   var STASH_KEY = 'ranchchip-stash-v1';
   var SHIP_FLAT = 395, FREE_SHIP = 5000;
-  var MIN_ORDER = 2500;  /* cents — mirror build.py SHIP_FLAT_CENTS / FREE_SHIP_CENTS */
+  var MIN_ORDER = 0;  /* cents — mirror build.py SHIP_FLAT_CENTS / FREE_SHIP_CENTS */
   var drawer = one('#yr-stash');
   var cartBtn = one('[data-yr-stash-open]');
   var cart = {};
