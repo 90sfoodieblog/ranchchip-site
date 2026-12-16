@@ -1,0 +1,28 @@
+name: ranchchip-fix9
+on:
+  push:
+    paths: ['.github/workflows/ranchchip-fix9.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - << 'PY'
+          import pathlib, re
+          for f in pathlib.Path('.').glob('*.html'):
+              s=f.read_text(errors='ignore')
+              s=re.sub(r'\s*<a class="yr-bio"[^>]*>.*?</a>','',s,flags=re.S)
+              s=s.replace('EXTREME SOUR','EXTREME').replace('CLASSIC SOUR','CLASSIC').replace('CLASSIC RANCH','CLASSIC').replace('BOLD RANCH','BOLD')
+              f.write_text(s)
+          css=pathlib.Path('styles.css'); t=css.read_text()
+          if 'fix9' not in t: css.write_text(t+'/*fix9*/.yr-ribbon{font-size:.6rem!important;padding:3px 8px!important}\n')
+          PY
+          rm -f .github/workflows/ranchchip-fix9.yml
+          git config user.name "90sfoodieblog"
+          git config user.email "90sfoodieblog@users.noreply.github.com"
+          git add -A
+          git commit -m "ranchchip dedupe ribbon labels" || echo nothing
+          git push
