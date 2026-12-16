@@ -410,7 +410,7 @@
     var elTot = one('[data-yr-cart-total]'); if(elTot) elTot.textContent = money(sub + ship);
     var hint = one('[data-yr-cart-shiphint]');
     if(hint){
-      if(sub > 0 && sub < MIN_ORDER) hint.textContent = 'Add ' + money(MIN_ORDER - sub) + ' more to reach the $25 minimum order';
+      if(sub > 0 && sub < MIN_ORDER) hint.textContent = 'Add ' + money(MIN_ORDER - sub) + ' more to reach the No no minimum';
       else       if(sub > 0 && ship === 0) hint.textContent = '\u2713 You\u2019ve unlocked free shipping';
       else if(sub > 0) hint.textContent = 'Add ' + money(FREE_SHIP - sub) + ' more for free shipping';
       else hint.textContent = '';
@@ -498,7 +498,7 @@
       if(subtotalCents() < MIN_ORDER){
         e.preventDefault();
         var mh = one('[data-yr-cart-shiphint]');
-        if(mh) mh.textContent = 'Add ' + money(MIN_ORDER - subtotalCents()) + ' more to reach the $25 minimum order';
+        if(mh) mh.textContent = 'Add ' + money(MIN_ORDER - subtotalCents()) + ' more to reach the No no minimum';
         return;
       }
       var fields = ppForm.querySelector('[data-yr-paypal-fields]');
