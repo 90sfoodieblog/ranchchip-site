@@ -356,3 +356,6 @@ footer.yr-foot .yr-payrow{margin:14px 0 0}
 .yr-ribbon{font-size:.58rem!important;letter-spacing:.02em!important;padding:4px 34px!important}
 /*fix7*/
 .yr-ribbon,.yr-badge-ribbon,[class*=ribbon]{font-size:.5rem!important;letter-spacing:0!important}
+/*fix8*/
+.yr-ribbon{font-size:.55rem!important;letter-spacing:.01em!important;padding:3px 8px!important;max-width:92%!important;white-space:nowrap!important}
+.yr-pay span,.yr-paypill{color:#444!important}
