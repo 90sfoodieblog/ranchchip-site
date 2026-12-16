@@ -1,0 +1,29 @@
+name: ranchchip-fix2
+on:
+  push:
+    paths: ['.github/workflows/ranchchip-fix2.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - << 'PY'
+          import pathlib, re
+          css=pathlib.Path('styles.css'); t=css.read_text()
+          add="\n\n"
+          if 'fix2' not in t: css.write_text(t+"/*fix2*/"+add)
+          for f in pathlib.Path('.').glob('*.html'):
+              s=f.read_text(errors='ignore'); o=s
+              s=s.replace('One hundred forty-five finds','One hundred thirty-three finds')
+              s=re.sub(r'styles\.css\?v=[^"\']+','styles.css?v=20261216f',s)
+              if s!=o: f.write_text(s)
+          PY
+          rm -f .github/workflows/ranchchip-fix2.yml
+          git config user.name "90sfoodieblog"
+          git config user.email "90sfoodieblog@users.noreply.github.com"
+          git add -A
+          git commit -m "ranchchip defect fix" || echo nothing
+          git push
